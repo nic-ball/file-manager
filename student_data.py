@@ -18,6 +18,15 @@ def add_student():
     sheet.append([name, course, age])
     workbook.save("student_data.xlsx")
 
+def delete_student():
+    selected_item = tree.selection()
+    if selected_item:
+        tree.delete(selected_item)
+        sheet.append(selected_item)
+        workbook.save("student_data.xlsx")
+    else:
+        print("Please select a student to delete")
+
 file_name = "student_data.xlsx"
 workbook = load_workbook(file_name)
 sheet = workbook.active  # Currently active sheet
@@ -45,6 +54,9 @@ age_entry.grid(row=2, column=1, padx=5)
 
 add_button = Button(input_frame, text="Add Student", command=add_student)
 add_button.grid(row=3, column=0,columnspan=2, padx=5)
+
+delete_button = Button(input_frame, text="Delete Student", command=delete_student)
+delete_button.grid(row=4, column=0,columnspan=2, padx=5)
 
 columns = []
 
