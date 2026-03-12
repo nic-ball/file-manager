@@ -19,10 +19,14 @@ def add_student():
     workbook.save("student_data.xlsx")
 
 def delete_student():
-    selected_item = tree.selection()
-    if selected_item:
-        tree.delete(selected_item)
-        sheet.append(selected_item)
+    selected_items = tree.selection()
+    if selected_items:
+        # Sort items by their index to delete from bottom to top, avoiding index shifting issues
+        items_to_delete = sorted(selected_items, key=lambda x: tree.index(x), reverse=True)
+        for item in items_to_delete:
+            row_idx = tree.index(item) + 2
+            tree.delete(item)
+            sheet.delete_rows(row_idx)
         workbook.save("student_data.xlsx")
     else:
         print("Please select a student to delete")
