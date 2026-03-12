@@ -9,6 +9,15 @@ def on_item_select(event):
     if item_values:
         messagebox.showinfo("selection", f"you selected: {item_values}")
 
+def add_student():
+    name = name_entry.get()
+    course = course_entry.get()
+    age = age_entry.get()
+    tree.insert("", "end", values=(name, course, age))
+    # Update Excel
+    sheet.append([name, course, age])
+    workbook.save("student_data.xlsx")
+
 file_name = "student_data.xlsx"
 workbook = load_workbook(file_name)
 sheet = workbook.active  # Currently active sheet
@@ -17,6 +26,25 @@ sheet = workbook.active  # Currently active sheet
 root = Tk()
 root.title('Excel to Treeview Example')
 root.geometry('500x300')
+
+# Input frame
+input_frame = Frame(root)
+input_frame.pack(pady=10)
+
+Label(input_frame, text="name").grid(row=0, column=0, padx=5)
+name_entry = Entry(input_frame)
+name_entry.grid(row=0, column=1, padx=5)
+
+Label(input_frame, text="course").grid(row=1, column=0, padx=5)
+course_entry = Entry(input_frame)
+course_entry.grid(row=1, column=1, padx=5)
+
+Label(input_frame, text="age").grid(row=2, column=0, padx=5)
+age_entry = Entry(input_frame)
+age_entry.grid(row=2, column=1, padx=5)
+
+add_button = Button(input_frame, text="Add Student", command=add_student)
+add_button.grid(row=3, column=0,columnspan=2, padx=5)
 
 columns = []
 
